@@ -1,5 +1,3 @@
-"""Interfaz de línea de comandos."""
-
 from __future__ import annotations
 
 import argparse
@@ -15,7 +13,6 @@ from first_follow.printer import print_first_sets, print_follow_sets, print_gram
 
 
 def _configure_stdio_utf8() -> None:
-    """Evita UnicodeEncodeError en consolas Windows (cp1252) con símbolos y tablas Unicode."""
     for stream in (sys.stdout, sys.stderr):
         if stream is None:
             continue
@@ -98,7 +95,7 @@ def _read_lines_from_file(path: Path) -> list[str]:
 def run_examples(trace: bool, json_out: bool) -> None:
     examples: list[tuple[str, list[str]]] = [
         (
-            "Ejemplo 1: Expresiones aritméticas (Dragon Book §4.4)",
+            "Ejemplo 1",
             [
                 "E  -> T EP",
                 "EP -> + T EP | ε",
@@ -108,7 +105,7 @@ def run_examples(trace: bool, json_out: bool) -> None:
             ],
         ),
         (
-            "Ejemplo 2: Gramática simple con ε-producciones",
+            "Ejemplo 2",
             [
                 "S -> A B",
                 "A -> a | ε",
@@ -116,7 +113,7 @@ def run_examples(trace: bool, json_out: bool) -> None:
             ],
         ),
         (
-            "Ejemplo 3: Gramática con recursión",
+            "Ejemplo 3",
             [
                 "S -> A a | b",
                 "A -> A c | S d | ε",
@@ -168,7 +165,7 @@ def run_interactive(trace: bool, json_out: bool) -> None:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="first-follow",
-        description="Calcula conjuntos FIRST y FOLLOW (GLC, punto fijo).",
+        description="FIRST y FOLLOW (GLC).",
     )
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument(
@@ -182,17 +179,17 @@ def build_parser() -> argparse.ArgumentParser:
         "-t",
         "--trace",
         action="store_true",
-        help="Incluir traza del algoritmo de punto fijo.",
+        help="Traza del punto fijo.",
     )
     p.add_argument(
         "--json",
         action="store_true",
-        help="Salida en JSON (sin tablas ASCII).",
+        help="Salida JSON.",
     )
     p.add_argument(
         "--examples",
         action="store_true",
-        help="Ejecutar los ejemplos incluidos (Dragon Book y otros).",
+        help="Solo ejemplos.",
     )
     p.add_argument(
         "-i",

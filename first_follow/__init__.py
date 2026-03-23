@@ -1,5 +1,3 @@
-"""Cálculo de conjuntos FIRST y FOLLOW para gramáticas libres de contexto."""
-
 from __future__ import annotations
 
 from importlib.metadata import PackageNotFoundError, version

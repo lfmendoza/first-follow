@@ -1,7 +1,3 @@
-"""
-Conjuntos FIRST (Dragon Book §4.4.2): punto fijo hasta convergencia.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Mapping
@@ -33,8 +29,6 @@ def _apply_first_production(sets: dict[str, set[str]], prod: Production) -> None
 
 @dataclass(frozen=True, slots=True)
 class FirstResult:
-    """Resultado inmutable del cálculo de FIRST; incluye terminales y ε en el mapa."""
-
     _sets: Mapping[str, frozenset[str]]
     trace: tuple[str, ...]
 
@@ -42,7 +36,6 @@ class FirstResult:
         return self._sets.get(symbol, frozenset())
 
     def of_string(self, symbols: tuple[str, ...]) -> frozenset[str]:
-        """FIRST(α) para α = X₁ … Xₙ."""
         result: set[str] = set()
         all_have_epsilon = True
         for symbol in symbols:
@@ -61,7 +54,6 @@ class FirstResult:
 
 
 def compute_first(grammar: Grammar, *, trace: bool = False) -> FirstResult:
-    """Calcula FIRST para todos los símbolos (terminales, no terminales y ε como clave)."""
     sets: dict[str, set[str]] = {}
     trace_lines: list[str] = []
 

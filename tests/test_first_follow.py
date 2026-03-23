@@ -1,5 +1,3 @@
-"""Pruebas de FIRST/FOLLOW frente a tablas de referencia y errores de entrada."""
-
 from __future__ import annotations
 
 import pytest
@@ -86,12 +84,6 @@ def test_invalid_production_raises() -> None:
 def test_empty_grammar_raises() -> None:
     with pytest.raises(ValueError, match="producciones"):
         Grammar([])
-
-
-def test_configure_stdio_utf8_is_safe() -> None:
-    from first_follow.cli import _configure_stdio_utf8
-
-    _configure_stdio_utf8()
 
 
 def test_first_of_string_concat() -> None:

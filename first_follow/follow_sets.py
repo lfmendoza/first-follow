@@ -1,11 +1,3 @@
-"""
-Conjuntos FOLLOW (Dragon Book §4.4.2).
-
-Invariante: en producciones A → α B β, si β es la tupla solo con ε, se trata como
-sufijo “vacío” en el sentido práctico: se aplica la propagación FOLLOW(A) → FOLLOW(B),
-coherente con FIRST((ε)) = {ε}.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Mapping

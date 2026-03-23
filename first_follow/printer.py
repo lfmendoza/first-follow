@@ -1,5 +1,3 @@
-"""Salida en consola para gramática, FIRST y FOLLOW."""
-
 from __future__ import annotations
 
 from collections.abc import Iterable

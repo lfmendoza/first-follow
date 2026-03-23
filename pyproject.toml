@@ -5,11 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "first-follow"
 version = "0.1.0"
-description = "Cálculo de conjuntos FIRST y FOLLOW para gramáticas libres de contexto (algoritmo de punto fijo, Dragon Book §4.4)."
+description = "FIRST y FOLLOW para GLC (punto fijo)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "UVG — Diseño de lenguajes de programación" }]
 dependencies = []
 
 [project.optional-dependencies]
@@ -19,9 +18,7 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/lfmendoza/first-follow"
 Repository = "https://github.com/lfmendoza/first-follow"
-Issues = "https://github.com/lfmendoza/first-follow/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]

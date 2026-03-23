@@ -1,5 +1,3 @@
-"""Modelo de gramática libre de contexto G = (N, T, P, S)."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -9,8 +7,6 @@ from first_follow.constants import EPSILON
 
 @dataclass(frozen=True, slots=True)
 class Production:
-    """Producción A → α; α es una secuencia de símbolos (tokens separados por espacios)."""
-
     lhs: str
     rhs: tuple[str, ...]
 
@@ -19,8 +15,6 @@ class Production:
 
 
 class Grammar:
-    """Gramática construida desde líneas de texto 'A -> α | β' (símbolos separados por espacios)."""
-
     def __init__(self, raw_productions: list[str]) -> None:
         self.productions: list[Production] = []
         self.non_terminals: set[str] = set()
