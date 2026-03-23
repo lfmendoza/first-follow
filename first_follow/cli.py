@@ -14,6 +14,20 @@ from first_follow.grammar import Grammar
 from first_follow.printer import print_first_sets, print_follow_sets, print_grammar, print_separator
 
 
+def _configure_stdio_utf8() -> None:
+    """Evita UnicodeEncodeError en consolas Windows (cp1252) con símbolos y tablas Unicode."""
+    for stream in (sys.stdout, sys.stderr):
+        if stream is None:
+            continue
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="replace")
+        except (OSError, ValueError, TypeError, AttributeError):
+            pass
+
+
 def _grammar_to_json_dict(
     grammar: Grammar,
     first: FirstResult,
@@ -190,6 +204,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _configure_stdio_utf8()
     args = build_parser().parse_args(argv)
 
     if args.grammar is not None:
